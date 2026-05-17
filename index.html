@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love Letter to You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particles"></div>
+        <div class="floating-hearts"></div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto" playsinline>
+        <source src="./background_music.mp3" type="audio/mpeg">
+        <source src="./background_music.m4a" type="audio/mp4">
+    </audio>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button id="music-toggle" class="music-btn" type="button" aria-label="Mute music" title="Mute">
+            <span class="music-icon" id="music-icon">🔊</span>
+            <span class="music-label" id="music-label">Mute</span>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title typewriter">I think I'm in love with you ❤️</h1>
+            <p class="hero-subtitle fade-in">Every moment with you feels like a dream I never want to wake up from</p>
+            <button id="confession-btn" class="confession-btn" type="button" aria-haspopup="dialog" aria-controls="confession-modal">
+                <span class="btn-text">Click if you wanna know something</span>
+                <span class="btn-glow" aria-hidden="true"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Confession Modal -->
+    <div id="confession-modal" class="confession-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="confession-content">
+            <div class="confession-text typewriter-slow">
+                <p>From the moment I first saw you, something changed inside me.</p>
+                <p>Your smile lights up my world in ways I never thought possible.</p>
+                <p>Every laugh, every conversation, every shared moment...</p>
+                <p>They all lead me to one simple truth:</p>
+                <p class="confession-highlight">I'm completely and utterly in love with you.</p>
+                <p>You're my favorite person, my dream come true, my everything.</p>
+            </div>
+            <button id="close-confession" class="close-btn" type="button">Continue our story ✨</button>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <h2 class="section-title">Our Beautiful Moments</h2>
+        <div class="polaroid-container">
+            <div class="polaroid-card">
+                <div class="polaroid-image">
+                    <video width="300" height="300" controls playsinline>
+                        <source src="./video_2026-05-17_19-59-35.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="polaroid-caption">First time we met</div>
+            </div>
+            <div class="polaroid-card">
+                <div class="polaroid-image">
+                    <img src="./photo_2026-05-17_20-05-23.jpg" alt="Our moment">
+                </div>
+                <div class="polaroid-caption">Our first date</div>
+            </div>
+
+            <div class="polaroid-card">
+                <div class="polaroid-image">
+                    <video width="300" height="300" controls playsinline>
+                        <source src="./video_2026-05-17_20-07-25.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <div class="polaroid-caption">Perfect day together</div>
+            </div>
+            <div class="polaroid-card">
+                <div class="polaroid-image">
+                    <img src="./photo_2026-05-17_20-11-08.jpg" alt="Our moment">
+                </div>
+                <div class="polaroid-caption">When you made me smile</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <h2 class="section-title">Our Journey Together</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>The Beginning</h3>
+                    <p>When our paths first crossed and everything changed</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Falling for You</h3>
+                    <p>Every conversation made me fall deeper</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Realization</h3>
+                    <p>The moment I knew you were the one</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Today</h3>
+                    <p>Ready to spend forever with you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown">
+        <h2 class="section-title">How Long We've Known Each Other</h2>
+        <div class="countdown-display">
+            <div class="countdown-item">
+                <span class="countdown-number">141</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span id="hours" class="countdown-number">0</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            
+            <div class="countdown-item">
+                <span id="minutes" class="countdown-number">0</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            
+            <div class="countdown-item">
+                <span id="seconds" class="countdown-number">0</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+            
+            <script>
+            let h = 0, m = 0, s = 0;
+            
+            setInterval(() => {
+                s++;
+            
+                if (s === 60) {
+                    s = 0;
+                    m++;
+                }
+            
+                if (m === 60) {
+                    m = 0;
+                    h++;
+                }
+            
+                if (h === 24) {
+                    h = 0; // يبدأ من جديد بعد 24 ساعة
+                }
+            
+                document.getElementById("hours").innerText = h;
+                document.getElementById("minutes").innerText = m;
+                document.getElementById("seconds").innerText = s;
+            }, 1000);
+            </script>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="final-section">
+        <div class="final-content">
+            <h2 class="final-question">
+                So... can I be your favorite person forever? ❤️
+            </h2>
+    
+            <div class="final-buttons">
+                <button id="yes-btn" class="final-btn">Yes ❤️</button>
+                <button id="of-course-btn" class="final-btn">Of course ❤️</button>
+            </div>
+        </div>
+    </section>
+    
+    <style>
+    .final-section {
+        text-align: center;
+        padding: 50px;
+    }
+    
+    .final-btn {
+        padding: 12px 25px;
+        margin: 10px;
+       border: none;
+        border-radius: 25px;
+        font-size: 18px;
+        cursor: pointer;
+        background: #ff4d6d;
+        color: white;
+        transition: 0.3s;
+    }
+    
+    .final-btn:hover {
+        transform: scale(1.1);
+    }
+    
+    .particle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        opacity: 1;
+        z-index: 9999;
+        animation: float 4s linear forwards;
+    }
+    
+    @keyframes float {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-120vh) scale(0.5);
+            opacity: 0;
+        }
+    }
+    </style>
+    
+    <script>
+    function createParticle() {
+        const el = document.createElement("div");
+        el.classList.add("particle");
+    
+        const shapes = ["❤️", "✨", "💖"];
+        el.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+    
+        el.style.left = Math.random() * window.innerWidth + "px";
+        el.style.top = window.innerHeight + "px";
+        el.style.fontSize = (15 + Math.random() * 20) + "px";
+    
+        document.body.appendChild(el);
+    
+        setTimeout(() => el.remove(), 4000);
+    }
+    
+    function launchEffect() {
+        for (let i = 0; i < 40; i++) {
+            setTimeout(createParticle, i * 50);
+        }
+    }
+    
+    document.getElementById("yes-btn").addEventListener("click", launchEffect);
+    document.getElementById("of-course-btn").addEventListener("click", launchEffect);
+    </script>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message hidden">
+        <div class="success-content">
+            <h2 class="success-title">YESSS! 🎉</h2>
+            <p class="success-text">I promise to make you the happiest person in the world</p>
+            <p class="success-text">Forever and always, my love ❤️</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-signature">Made with love by Peter Tharwat ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
